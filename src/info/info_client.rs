@@ -15,8 +15,8 @@ use crate::{
     prelude::*,
     req::HttpClient,
     ws::{Subscription, WsManager},
-    BaseUrl, Error, Message, OrderStatusResponse, ReferralResponse, UserFeesResponse,
-    UserFundingResponse, UserTokenBalanceResponse,
+    BaseUrl, Error, Message, OrderStatusResponse, PerpDeployAuctionStatusResponse,
+    ReferralResponse, UserFeesResponse, UserFundingResponse, UserTokenBalanceResponse,
 };
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
@@ -94,6 +94,7 @@ pub enum InfoRequest {
         user: Address,
         coin: String,
     },
+    PerpDeployAuctionStatus,
 }
 
 #[derive(Debug)]
@@ -319,5 +320,10 @@ impl InfoClient {
     ) -> Result<ActiveAssetDataResponse> {
         let input = InfoRequest::ActiveAssetData { user, coin };
         self.send_info_request(input).await
+    }
+
+    pub async fn perp_deploy_auction_status(&self) -> Result<PerpDeployAuctionStatusResponse> {
+        self.send_info_request(InfoRequest::PerpDeployAuctionStatus)
+            .await
     }
 }

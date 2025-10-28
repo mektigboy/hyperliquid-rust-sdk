@@ -28,6 +28,7 @@ async fn main() {
     query_order_by_oid_example(&info_client).await;
     query_referral_state_example(&info_client).await;
     historical_orders_example(&info_client).await;
+    perp_deploy_auction_status_example(&info_client).await;
 }
 
 fn address() -> Address {
@@ -203,5 +204,12 @@ async fn historical_orders_example(info_client: &InfoClient) {
     info!(
         "Historical orders for {user}: {:?}",
         info_client.historical_orders(user).await.unwrap()
+    );
+}
+
+async fn perp_deploy_auction_status_example(info_client: &InfoClient) {
+    info!(
+        "Perp deploy auction status: {:?}",
+        info_client.perp_deploy_auction_status().await.unwrap()
     );
 }
